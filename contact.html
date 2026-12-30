@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — MOHIT Gusain</title>
+  <meta name="description" content="Get in touch with MOHIT Gusain — software engineering, GenAI, and collaboration opportunities." />
+  <meta name="theme-color" content="#1E1E1C" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Contact — MOHIT Gusain" />
+  <meta property="og:description" content="Software engineering, GenAI, and collaboration opportunities — inbox is open." />
+  <meta property="og:image" content="/assets/img/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/assets/img/og-preview.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1E1C'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle' fill='%232F6BFF'%3EM%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-page="contact">
+
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/#home" aria-label="Home"><span>MOHIT</span><span class="sep">·</span><span>G</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="/#home" data-nav="home">Home</a></li>
+      <li><a href="/#education" data-nav="education">Education</a></li>
+      <li><a href="/#experience" data-nav="experience">Experience</a></li>
+      <li><a href="/#projects" data-nav="projects">Projects</a></li>
+      <li><a href="/#contact" class="active" data-nav="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-main">
+    <section class="section wash">
+      <div class="wrap">
+
+        <div class="section-head">
+          <span class="kicker">Say hello</span>
+          <h2>Let's connect.</h2>
+        </div>
+
+        <div class="contact-grid">
+
+          <!-- left: context + meta -->
+          <div class="rv">
+            <p class="contact-lede" style="font-weight:600; font-size:1.15rem; color:var(--sand); margin-bottom:0.5rem;">
+              Have something in mind?
+            </p>
+            <p class="contact-lede">
+              Whether it's a software engineering opportunity, a GenAI collaboration, or a technical discussion — my inbox is open.
+            </p>
+
+            <div class="contact-meta" style="margin-top:1.8rem;">
+              <p class="meta-line"><strong>Email</strong></p>
+              <a class="btn btn-primary" id="contactEmailText" href="#" style="margin-top:0.4rem; margin-bottom:1rem; display:inline-flex; width:fit-content; align-self:flex-start;"></a>
+
+              <p class="meta-line"><strong>Location</strong></p>
+              <p class="meta-line" id="contactLocation">India · Open to remote opportunities</p>
+
+              <p class="meta-line"><strong>Social links</strong></p>
+              <ul class="socials" id="contactSocials" aria-label="Social links"
+                  style="margin-top:0.5rem; padding:0;"></ul>
+            </div>
+          </div>
+
+          <!-- right: form -->
+          <form class="form rv" id="contactForm" novalidate>
+            <p style="font-weight:600; font-size:1.1rem; color:var(--sand); margin:0 0 0.4rem;">
+              Send me a message
+            </p>
+
+            <div class="field">
+              <label for="fName">Full name</label>
+              <input id="fName" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="fEmail">Email address</label>
+              <input id="fEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="fMsg">Message</label>
+              <textarea id="fMsg" name="message" placeholder="Tell me what you have in mind…" required></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit" style="width:100%;">Send a message</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form-note">Your information will only be used to respond to your message.</p>
+          </form>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>© <span id="year"></span> Mohit Gusain. Designed &amp; built with care.</span>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

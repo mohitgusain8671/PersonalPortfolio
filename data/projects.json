@@ -1,0 +1,74 @@
+[
+  {
+    "id": "prj-2",
+    "active": true,
+    "title": "ResuMate AI - Resume Analyzer",
+    "image": "https://res.cloudinary.com/sghpqhcm/image/upload/v1798622987/Screenshot_30-12-2026_145638_resumate-gamma.vercel.app.jpg",
+    "description": "An AI-powered resume analyzer that evaluates resumes against job descriptions, provides ATS compatibility scores, and generates personalized improvement suggestions using AI models.",
+    "longDescription": "ResuMate AI is an intelligent resume analysis platform designed to help job seekers optimize their resumes for specific job opportunities. Users can authenticate, upload resumes, and receive AI-powered feedback without requiring a traditional custom backend.\n\nIntegrated Puter.js to leverage serverless authentication, file storage, and AI capabilities through models such as Claude and GPT. Implemented resume-job description matching, ATS compatibility scoring, and personalized recommendations to identify skill gaps and suggest improvements.\n\nBuilt a responsive and modular single-page application using React, TypeScript, Tailwind CSS, Zustand, and React Router v7, providing a seamless user experience with reusable components and efficient state management.",
+    "images": [
+      "https://res.cloudinary.com/sghpqhcm/image/upload/v1798622987/Screenshot_30-12-2026_141715_resumate-gamma.vercel.app.jpghttps://res.cloudinary.com/sghpqhcm/image/upload/v1798622987/Screenshot_30-12-2026_145623_resumate-gamma.vercel.app.jpg"
+    ],
+    "tech": [
+      "React",
+      "TypeScript",
+      "React Router v7",
+      "Zustand",
+      "Puter.js",
+      "Tailwind CSS",
+      "Claude"
+    ],
+    "link": "https://resumate-gamma.vercel.app/",
+    "repo": "https://github.com/mohitgusain8671/AI-RESUME-ANALYZER"
+  },
+  {
+    "id": "prj-3",
+    "active": true,
+    "title": "WanderSphere - Social Travel Platform",
+    "image": "https://res.cloudinary.com/sghpqhcm/image/upload/v1798633354/85b1184d-332f-4b2c-90f7-79d19e2ad188.png",
+    "description": "A cross-platform social travel application combining AI-powered itinerary generation, travel planning, social networking, and real-time communication to create a unified travel experience.",
+    "longDescription": "WanderSphere is a collaborative final-year college project developed as a cross-platform social travel application. The platform aims to simplify travel planning by bringing together personalized itineraries, destination discovery, social networking, and travel experience sharing in one application.\n\nThe application features AI-powered itinerary generation using the Gemini API, allowing users to generate personalized travel plans based on their preferences. It also provides travel feeds, user profiles, photo and story sharing, geolocation-based content, destination exploration, and travel recommendations.\n\nDeveloped the backend using Node.js and Express.js, with MongoDB for persistent data storage and Redis for caching and session management. Implemented JWT-based authentication, secure API endpoints, real-time communication using Socket.IO, and cloud-based media storage using AWS S3. Integrated SendGrid for transactional emails and notifications, along with Gemini API and LangChain for AI-powered travel planning capabilities.\n\nThe mobile application was developed using React Native and Expo, with NativeWind for styling. The project involved collaborative development across backend engineering, mobile application development, AI integration, database design, and system integration.",
+    "images": [
+      "https://res.cloudinary.com/sghpqhcm/image/upload/v1798633399/864b768b-d8dc-4526-92d0-2b375ad5ddfe.pnghttps://res.cloudinary.com/sghpqhcm/image/upload/v1798633330/daf398fb-323b-435c-a93d-86a726102130.pnghttps://res.cloudinary.com/sghpqhcm/image/upload/v1798633638/e2b6cba1-c2b2-4459-8ff9-15d1ed4cb1c1.png"
+    ],
+    "tech": [
+      "React Native",
+      "Expo",
+      "NativeWind",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Redis",
+      "Socket.IO",
+      "JWT Authentication",
+      "AWS S3",
+      "SendGrid",
+      "Google Gemini API",
+      "LangChain"
+    ],
+    "link": "https://expo.dev/accounts/mohit8671/projects/MyApp/builds/57cbcf6c-b75b-4d27-a2f9-c96e2d5a55f5",
+    "repo": "https://github.com/mohitgusain8671/WanderSphere_APP"
+  },
+  {
+    "id": "prj-1",
+    "active": true,
+    "title": "Synkr Real Time Chat Application",
+    "image": "https://res.cloudinary.com/sghpqhcm/image/upload/v1798619642/synkr-2.png",
+    "description": "A Full-Stack Real-Time Messaging application using the MERN stack.",
+    "longDescription": "A Full-Stack Real-Time Messaging application using the MERN stack (MongoDB, Express.js, React, Node.js).\nImplemented Socket.IO to enable real-time, bidirectional communication between users for instant messaging.\nUtilized Zustand for efficient and scalable state management across the React frontend, and integrated Multer to\nhandle file uploads (images, documents) within chat conversations.\nDesigned a fully responsive user interface using Tailwind CSS and various ShadCN Components, ensuring optimal user\nexperience across desktop and mobile devices.",
+    "images": [
+      "https://res.cloudinary.com/sghpqhcm/image/upload/v1798619642/synkr-msg-s1.pnghttps://res.cloudinary.com/sghpqhcm/image/upload/v1798619642/synkr-3.png"
+    ],
+    "tech": [
+      "React",
+      "Node JS",
+      "Express",
+      "MongoDB",
+      "ShadCN",
+      "Tailwind",
+      "Zustand"
+    ],
+    "link": "https://synkr-chat-app.vercel.app/auth",
+    "repo": "https://github.com/mohitgusain8671/Mern-Chat-App"
+  }
+]

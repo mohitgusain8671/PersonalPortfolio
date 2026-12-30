@@ -1,0 +1,39 @@
+{
+  "name": "MOHIT GUSAIN",
+  "tagline": "Software Engineer · Backend & GenAI",
+  "intro": "I'm a Software Engineer focused on backend development and AI engineering. I build scalable APIs, reliable data-driven systems, and intelligent applications using Python, FastAPI, JavaScript, and modern AI frameworks. I enjoy solving complex engineering problems and turning ideas into maintainable, production-ready solutions.",
+  "location": "India",
+  "email": "mohitgusain8671@gmail.com",
+  "portrait": "/assets/img/portrait.png",
+  "resume": "/assets/files/resume.pdf",
+  "heroNameParts": {
+    "first": "MOHIT",
+    "last": "GUSAIN",
+    "dockLetters": [
+      "M",
+      "G"
+    ]
+  },
+  "socials": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/mohitgusain8671"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/mohit-gusain-9b687a257/"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/mohit_8671_/#"
+    },
+    {
+      "id": "gmail",
+      "label": "Gmail",
+      "url": "mailto:mohitgusain8671@gmail.com"
+    }
+  ]
+}

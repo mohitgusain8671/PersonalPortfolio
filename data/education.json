@@ -1,0 +1,41 @@
+
+[
+  {
+    "id": "edu-1",
+    "period": "2022 — 2026",
+    "title": "Bachelor of Technology in Computer Science and Technology",
+    "org": "Guru Gobind Singh Indraprastha University",
+    "description": "Pursuing a strong foundation in computer science and software engineering, with a minor specialization in Artificial Intelligence and Machine Learning.",
+    "highlights": [
+      "GPA: 9.32 / 10",
+      "Minor: Artificial Intelligence and Machine Learning"
+    ],
+    "active": true
+  },
+  {
+    "id": "edu-2",
+    "period": "2022",
+    "title": "Senior Secondary Education (Class 12 - PCMB)",
+    "org": "S B V (Jai Prakash Narayan) | CBSE",
+    "description": "Completed senior secondary education with a science stream, studying Physics, Chemistry, Mathematics, and Biology along with English and Physical Education.",
+    "highlights": [
+      "Percentage: 92%",
+      "Core Subjects: English, Physics, Chemistry, Mathematics & Biology",
+      "Additional Subject: Physical Education"
+    ],
+    "active": true
+  },
+  {
+    "id": "edu-3",
+    "period": "2020",
+    "title": "Secondary Education (Class 10)",
+    "org": "S B V (Jai Prakash Narayan) | CBSE",
+    "description": "Completed secondary education under the CBSE curriculum, studying a diverse range of subjects across languages, mathematics, science, and social sciences.",
+    "highlights": [
+      "Percentage: 89.5%",
+      "Core Subjects: English, Mathematics (Standard), Hindi, Science & Social Science",
+      "Additional Subject: Sanskrit"
+    ],
+    "active": true
+  }
+]

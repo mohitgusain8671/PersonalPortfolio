@@ -1,0 +1,50 @@
+
+[
+  {
+    "id": "exp-1",
+    "period": "Apr 2026 — Present",
+    "role": "Software Engineer I",
+    "company": "HashedIn by Deloitte",
+    "description": "Working as a Backend Engineer, primarily focused on building backend services and APIs using Python-based technologies. Contributing to application development, API design, and backend integrations while working across modern cloud and web technologies.",
+    "points": [
+      "Developing backend services and RESTful APIs using Python, FastAPI, and Django.",
+      "Working with GraphQL to build and integrate data-driven API solutions.",
+      "Contributing to cloud-based application development and integrations using AWS.",
+      "Collaborating on frontend integration and application features using React.js when required."
+    ],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "Django",
+      "GraphQL",
+      "AWS",
+      "React.js"
+    ],
+    "active": true
+  },
+  {
+    "id": "exp-2",
+    "period": "Jan 2026 — Apr 2026",
+    "role": "Software Developer Trainee",
+    "company": "HashedIn by Deloitte",
+    "description": "Completed a structured engineering training program involving hands-on learning, technical assignments, and collaborative project development across backend engineering, frontend development, Generative AI, and data engineering.",
+    "points": [
+      "Built backend applications and APIs using Python, FastAPI, and Java Spring Boot.",
+      "Explored Generative AI and multi-agent application development using LangChain, LangGraph, and LangSmith.",
+      "Developed frontend applications and interfaces using Angular and modern web technologies.",
+      "Gained hands-on experience with data engineering workflows using Databricks and related technologies.",
+      "Collaborated in a team of four to design and develop an application as part of the engineering training program."
+    ],
+    "tags": [
+      "Python",
+      "FastAPI",
+      "Spring Boot",
+      "LangChain",
+      "LangGraph",
+      "LangSmith",
+      "Angular",
+      "Databricks"
+    ],
+    "active": true
+  }
+]

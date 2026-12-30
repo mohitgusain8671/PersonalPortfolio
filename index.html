@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOHIT Gusain — Software Developer</title>
+  <meta name="description" content="Portfolio of MOHIT Gusain, a software developer crafting fast, human interfaces. Projects, education and work experience in one place." />
+  <meta name="author" content="MOHIT Gusain" />
+  <meta name="theme-color" content="#1E1E1C" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MOHIT Gusain — Software Developer" />
+  <meta property="og:description" content="Software developer crafting fast, human interfaces. Explore projects, education and experience." />
+  <meta property="og:image" content="/assets/img/og-preview.png" />
+  <meta property="og:url" content="/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MOHIT Gusain — Software Developer" />
+  <meta name="twitter:description" content="Software developer crafting fast, human interfaces." />
+  <meta name="twitter:image" content="/assets/img/og-preview.png" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1E1C'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle' fill='%232F6BFF'%3EM%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body data-page="home">
+
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/#home" aria-label="Home">
+      <span class="slot" id="slotM">M</span><span class="sep">·</span><span class="slot" id="slotG">G</span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="/#home" class="active" data-nav="home">Home</a></li>
+      <li><a href="/#education" data-nav="education">Education</a></li>
+      <li><a href="/#experience" data-nav="experience">Experience</a></li>
+      <li><a href="/#projects" data-nav="projects">Projects</a></li>
+      <li><a href="/#contact" data-nav="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-main">
+
+    <!-- HOME -->
+    <section class="hero wash" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="kicker">HEY, I'M</span>
+          <!-- hero-namerow: on mobile = circle + name side by side; on desktop = just the h1 -->
+          <div class="hero-namerow">
+            <img class="hero-avatar-img" id="portraitAvatarImg" src="/assets/img/portrait.png" alt="MOHIT Gusain" />
+            <h1 id="heroTitle" aria-label="MOHIT Gusain"></h1>
+          </div>
+          <p class="hero-role" id="heroRole"></p>
+          <p class="hero-intro" id="heroIntro"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Contact me</a>
+            <a class="btn btn-ghost" id="resumeBtn" href="/assets/files/resume.pdf" download>Download Resume</a>
+          </div>
+          <ul class="socials" id="socials" aria-label="Social links"></ul>
+        </div>
+        <div class="portrait-frame">
+          <img id="portraitImg" src="/assets/img/portrait.png" alt="Portrait of MOHIT Gusain" />
+          <span class="portrait-float" id="heroFloats"></span>
+        </div>
+      </div>
+      <span class="scroll-hint">Scroll</span>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section wash" id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Chapter 01</span>
+          <h2>The education journey</h2>
+          <p class="hero-intro">Keep scrolling — the line fills in as the story moves forward, from the first classroom to the last submission deadline.</p>
+        </div>
+        <div class="journey rv" aria-label="Education timeline">
+          <div class="tl-rail" aria-hidden="true"><div class="tl-fill"></div></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div id="eduList" class="group"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section class="section wash" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Chapter 02</span>
+          <h2>The work journey</h2>
+          <p class="hero-intro">Every stop on the line is a role — what I did, who I did it with, and what went out the door because of it.</p>
+        </div>
+        <div class="journey rv" aria-label="Work experience timeline">
+          <div class="tl-rail" aria-hidden="true"><div class="tl-fill"></div></div>
+          <span class="tl-dot" aria-hidden="true"></span>
+          <div id="expList" class="group"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section wash" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Chapter 03</span>
+          <h2>Selected projects</h2>
+          <p class="hero-intro">A few things worth showing — the problems were different, the habit of shipping was the same.</p>
+        </div>
+        <div id="projectsGrid" class="projects-grid group"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section wash" id="contact">
+      <div class="wrap">
+
+        <div class="section-head">
+          <span class="kicker">Say hello</span>
+          <h2>Let's connect.</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="rv">
+            <p class="contact-lede" style="font-weight:600; font-size:1.15rem; color:var(--sand); margin-bottom:0.5rem;">
+              Have something in mind?
+            </p>
+            <p class="contact-lede">
+              Whether it's a software engineering opportunity, a GenAI collaboration, or a technical discussion — my inbox is open.
+            </p>
+            <div class="contact-meta" style="margin-top:1.8rem;">
+              <p class="meta-line"><strong>Email</strong></p>
+              <a class="btn btn-primary" id="contactEmailText" href="#" style="margin-top:0.4rem; margin-bottom:1rem; display:inline-flex; max-width: fit-content; align-self:flex-start;"></a>
+              <p class="meta-line"><strong>Location</strong></p>
+              <p class="meta-line" id="contactLocation">India · Open to remote opportunities</p>
+              <p class="meta-line"><strong>Social links</strong></p>
+              <ul class="socials" id="contactSocials" aria-label="Social links" style="margin-top:0.5rem; padding:0;"></ul>
+            </div>
+          </div>
+
+          <form class="form rv" id="contactForm" novalidate>
+            <p style="font-weight:600; font-size:1.1rem; color:var(--sand); margin:0 0 0.4rem;">
+              Send me a message
+            </p>
+            <div class="field">
+              <label for="fName">Full name</label>
+              <input id="fName" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="fEmail">Email address</label>
+              <input id="fEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="fMsg">Message</label>
+              <textarea id="fMsg" name="message" placeholder="Tell me what you have in mind…" required></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;">Send a message</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form-note">Your information will only be used to respond to your message.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer wrap">
+    <span>© <span class="mono" id="year"></span> Mohit Gusain. Designed &amp; built with care.</span>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

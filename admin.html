@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — MOHIT Gusain</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1E1E1C" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1E1C'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle' fill='%232F6BFF'%3EM%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-page="admin">
+
+  <nav class="nav scrolled" aria-label="Primary">
+    <a class="brand docked" href="/" aria-label="Back to site"><span class="slot">M</span><span class="sep">·</span><span class="slot">G</span></a>
+    <ul class="nav-links">
+      <li><a href="/">View site →</a></li>
+    </ul>
+  </nav>
+
+  <main class="admin-main">
+    <div class="wrap">
+
+      <!-- login -->
+      <section id="loginView">
+        <form class="login-card" id="loginForm">
+          <h1>Admin access</h1>
+          <div class="field">
+            <label for="admUser">Username</label>
+            <input id="admUser" type="text" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="admPass">Password</label>
+            <input id="admPass" type="password" autocomplete="current-password" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Sign in</button>
+          <p class="form-status" id="loginStatus" role="status" aria-live="polite"></p>
+          <p class="form-note">Credentials are checked against the .env file on the server.</p>
+        </form>
+      </section>
+
+      <!-- panels -->
+      <section id="adminView" hidden>
+        <div class="admin-top">
+          <div>
+            <span class="kicker">Content control</span>
+            <h2 style="margin-top:.6rem;">Edit the portfolio</h2>
+          </div>
+          <div class="admin-tabs" id="adminTabs">
+            <button class="admin-tab active" data-tab="profile" type="button">Profile</button>
+            <button class="admin-tab" data-tab="education" type="button">Education</button>
+            <button class="admin-tab" data-tab="experience" type="button">Experience</button>
+            <button class="admin-tab" data-tab="projects" type="button">Projects</button>
+            <button class="admin-tab" data-tab="contact" type="button">Inbox</button>
+            <button class="icon-btn danger" id="logoutBtn" type="button">Sign out</button>
+          </div>
+        </div>
+
+        <p class="admin-hint" id="saveHint">Edits are kept on this page until you press Save — then they are written straight into the JSON files.</p>
+
+        <div class="admin-panel active" id="panel-profile"></div>
+        <div class="admin-panel" id="panel-education"></div>
+        <div class="admin-panel" id="panel-experience"></div>
+        <div class="admin-panel" id="panel-projects"></div>
+        <div class="admin-panel" id="panel-contact"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="/assets/js/admin.js"></script>
+</body>
+</html>
