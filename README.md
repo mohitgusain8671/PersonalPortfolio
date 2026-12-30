@@ -80,13 +80,13 @@ portfolio/
 1. Clone the repository:
 
    ```bash
-   git clone <YOUR_REPOSITORY_URL>
+   git clone https://github.com/mohitgusain8671/Personal-Portfolio.git
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd portfolio
+   cd Personal-Portfolio
    ```
 
 3. Install dependencies if required by the project:
