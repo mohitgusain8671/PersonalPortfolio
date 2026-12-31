@@ -509,34 +509,47 @@
     if (form) {
       form.addEventListener('submit', function (ev) {
         ev.preventDefault();
-        var payload = {
-          name: ($('#fName') || {}).value || '',
-          email: ($('#fEmail') || {}).value || '',
-          message: ($('#fMsg') || {}).value || ''
-        };
-        if (!payload.name || !payload.email || !payload.message) {
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var originalText = submitBtn ? submitBtn.textContent : '';
+
+        /* basic client-side validation */
+        var name    = ($('#fName')  || {}).value || '';
+        var email   = ($('#fEmail') || {}).value || '';
+        var message = ($('#fMsg')   || {}).value || '';
+        if (!name || !email || !message) {
           status.textContent = 'Please fill in every field.';
           status.className = 'form-status err';
           return;
         }
-        fetch('/api/contact', {
+
+        if (submitBtn) { submitBtn.textContent = 'Sending…'; submitBtn.disabled = true; }
+        status.textContent = '';
+        status.className = 'form-status';
+
+        var formData = new FormData(form);
+        formData.append('access_key', '1b673219-6a34-4162-b800-9d153bf98a48');
+
+        fetch('https://api.web3forms.com/submit', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+          body: formData
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
           .then(function (res) {
             if (res.ok) {
               status.textContent = 'Message sent — I\'ll get back to you shortly.';
               status.className = 'form-status ok';
               form.reset();
             } else {
-              status.textContent = (res.d && res.d.error) || 'Something went wrong. Try emailing me instead.';
+              status.textContent = 'Error: ' + ((res.d && res.d.message) || 'Something went wrong.');
               status.className = 'form-status err';
             }
           })
           .catch(function () {
-            status.textContent = 'Network error — please try again.';
+            status.textContent = 'Something went wrong. Please try again.';
             status.className = 'form-status err';
+          })
+          .finally(function () {
+            if (submitBtn) { submitBtn.textContent = originalText; submitBtn.disabled = false; }
           });
       });
     }
