@@ -45,7 +45,7 @@ const MIME = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
-const DATA_NAMES = new Set(['profile', 'education', 'experience', 'projects', 'contact']);
+const DATA_NAMES = new Set(['profile', 'education', 'experience', 'projects', 'skills', 'contact']);
 const PRIVATE_DATA = new Set(['contact']); // never served statically, auth required
 
 const sessions = new Set(); // sid -> authed (single process memory)
@@ -87,6 +87,7 @@ const PAGES = {
   '/education': 'education.html',
   '/experience': 'experience.html',
   '/projects': 'projects.html',
+  '/skills': 'skills.html',
   '/contact': 'contact.html',
   '/admin': 'admin.html',
 };
@@ -160,7 +161,7 @@ const server = http.createServer((req, res) => {
         try {
           return send(res, 200, fs.readFileSync(file), 'application/json; charset=utf-8');
         } catch (_) {
-          return send(res, 200, name === 'profile' ? '{}' : '[]', 'application/json; charset=utf-8');
+          return send(res, 200, (name === 'profile' || name === 'skills') ? '{}' : '[]', 'application/json; charset=utf-8');
         }
       }
 

@@ -1,0 +1,193 @@
+{
+  "domains": [
+    {
+      "id": "ai",
+      "short": "AI & GenAI",
+      "title": "AI & GenAI Engineering",
+      "description": "Building multi-agent orchestration pipelines, RAG workflows, prompt systems, and observable LLM applications.",
+      "skills": [
+        "LangChain",
+        "LangGraph",
+        "LangSmith",
+        "RAG",
+        "LLM Integration",
+        "Prompt Engineering"
+      ],
+      "usedIn": "HashedIn · ResuMate AI · WanderSphere",
+      "active": true
+    },
+    {
+      "id": "backend",
+      "short": "Backend",
+      "title": "Backend Technologies",
+      "description": "Production RESTful and GraphQL APIs with clean service architecture, authentication, and real-time messaging.",
+      "skills": [
+        "FastAPI",
+        "Django",
+        "Spring Boot",
+        "Node.js",
+        "Express.js",
+        "REST APIs",
+        "GraphQL"
+      ],
+      "usedIn": "HashedIn · WanderSphere · Synkr",
+      "active": true
+    },
+    {
+      "id": "lang",
+      "short": "Languages",
+      "title": "Programming Languages",
+      "description": "Fluent across strongly-typed backend languages, modern JavaScript/TypeScript, and algorithmic C++.",
+      "skills": [
+        "Python",
+        "Java",
+        "C++",
+        "JavaScript",
+        "TypeScript"
+      ],
+      "usedIn": "500+ DSA · Production APIs & Apps",
+      "active": true
+    },
+    {
+      "id": "frontend",
+      "short": "Frontend",
+      "title": "Frontend & Mobile",
+      "description": "Responsive single-page web interfaces and cross-platform mobile apps connected to cloud and AI APIs.",
+      "skills": [
+        "React.js",
+        "Angular",
+        "React Native",
+        "HTML",
+        "CSS",
+        "Tailwind CSS"
+      ],
+      "usedIn": "HashedIn · ResuMate AI · WanderSphere",
+      "active": true
+    },
+    {
+      "id": "db",
+      "short": "Databases",
+      "title": "Databases & Caching",
+      "description": "Relational modeling, flexible document stores, and low-latency caching/session layers.",
+      "skills": [
+        "PostgreSQL",
+        "MySQL",
+        "MongoDB",
+        "Redis"
+      ],
+      "usedIn": "HashedIn · WanderSphere · Synkr",
+      "active": true
+    },
+    {
+      "id": "cloud",
+      "short": "Cloud",
+      "title": "Cloud & Data Platforms",
+      "description": "Cloud service integration, containerized workloads, and collaborative data engineering pipelines.",
+      "skills": [
+        "AWS",
+        "Docker",
+        "Databricks"
+      ],
+      "usedIn": "HashedIn · WanderSphere (S3)",
+      "active": true
+    },
+    {
+      "id": "tools",
+      "short": "Tools",
+      "title": "Tools & Version Control",
+      "description": "Daily engineering workflow essentials for clean git history, collaborative reviews, and API testing.",
+      "skills": [
+        "Git",
+        "GitHub",
+        "Postman"
+      ],
+      "usedIn": "Every shipped repository",
+      "active": true
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-1",
+      "code": "CERT-01",
+      "issuer": "Google Cloud Partner",
+      "title": "Google Certified Partner Specialist — Gemini Enterprise Agent Development",
+      "description": "Demonstrates expertise in building and orchestrating enterprise AI agents with Gemini Enterprise.",
+      "topics": [
+        "Gemini Enterprise",
+        "Agent Workflows",
+        "Tool Integration",
+        "Enterprise AI"
+      ],
+      "url": "https://www.credly.com/badges/c6b92093-34d2-43e2-8a59-381ab01cd4b1/public_url",
+      "active": true
+    },
+    {
+      "id": "cert-2",
+      "code": "CERT-02",
+      "issuer": "Google Cloud Partner",
+      "title": "Google Certified Partner Specialist — Gemini Enterprise Deployment",
+      "description": "Validates hands-on readiness for deploying, scaling, and managing Gemini enterprise solutions.",
+      "topics": [
+        "Deployment",
+        "Cloud Architecture",
+        "Governance",
+        "Production Ops"
+      ],
+      "url": "https://www.credly.com/badges/69401163-b3fa-459c-9af1-a38b0b98cf86/public_url",
+      "active": true
+    },
+    {
+      "id": "cert-3",
+      "code": "CERT-03",
+      "issuer": "Anthropic",
+      "title": "Claude Certified Architect — Foundations",
+      "description": "Covers Generative AI architecture principles and building robust Claude-powered applications.",
+      "topics": [
+        "Claude API",
+        "RAG",
+        "Prompt Design",
+        "LLM Evaluation"
+      ],
+      "url": "https://www.credly.com/badges/64563bcf-a49f-4466-b1e5-4a6c864b3e71",
+      "active": true
+    },
+    {
+      "id": "cert-4",
+      "code": "CERT-04",
+      "issuer": "Apollo GraphQL",
+      "title": "Graph Developer — Associate",
+      "description": "Validates practical understanding of GraphQL schemas, resolvers, queries, mutations, and API design.",
+      "topics": [
+        "GraphQL",
+        "Schemas",
+        "Resolvers",
+        "Apollo"
+      ],
+      "url": "https://www.apollographql.com/tutorials/certifications/a6663935-b4e4-44ec-abf3-07b8004cf20d",
+      "active": true
+    }
+  ],
+  "achievements": [
+    {
+      "id": "ach-1",
+      "value": "4",
+      "label": "Industry Certifications",
+      "detail": "Google · Anthropic · Apollo",
+      "active": true
+    },
+    {
+      "id": "ach-2",
+      "value": "1400+",
+      "label": "CodeChef 3-Star Rating",
+      "detail": "Competitive programming",
+      "active": true
+    },
+    {
+      "id": "ach-3",
+      "value": "500+",
+      "label": "DSA Problems Solved",
+      "detail": "LeetCode · GFG · Code360",
+      "active": true
+    }
+  ]
+}

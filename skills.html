@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills &amp; Certifications — MOHIT Gusain</title>
+  <meta name="description" content="Technical skills, certifications, and competitive programming achievements of MOHIT Gusain." />
+  <meta name="theme-color" content="#1E1E1C" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Skills &amp; Certifications — MOHIT Gusain" />
+  <meta property="og:description" content="Backend engineering, GenAI stack, verified certifications, and problem-solving milestones." />
+  <meta property="og:image" content="/assets/img/og-preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="/assets/img/og-preview.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1E1C'/%3E%3Ctext x='32' y='44' font-family='monospace' font-size='34' font-weight='700' text-anchor='middle' fill='%232F6BFF'%3EM%3C/text%3E%3C/svg%3E" />
+</head>
+<body data-page="skills">
+
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="/#home" aria-label="Home"><span>MOHIT</span><span class="sep">·</span><span>G</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="/#home" data-nav="home">Home</a></li>
+      <li><a href="/#education" data-nav="education">Education</a></li>
+      <li><a href="/#experience" data-nav="experience">Experience</a></li>
+      <li><a href="/#projects" data-nav="projects">Projects</a></li>
+      <li><a href="/#skills" class="active" data-nav="skills">Skills</a></li>
+      <li><a href="/#contact" data-nav="contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-main">
+    <section class="section wash" id="skills">
+      <div class="wrap" id="skillsSectionRoot">
+        <div class="section-head">
+          <span class="kicker">Chapter 04</span>
+          <h2>Skills &amp; certifications</h2>
+          <p class="hero-intro">Explore the technologies around the core hub, inspect verified credentials below, and check competitive problem-solving milestones.</p>
+        </div>
+
+        <div class="domain-strip" id="domainStrip" aria-label="Select skill domain"></div>
+
+        <div class="orbit-stage rv" id="orbitStage">
+          <div>
+            <div class="orbit-wrap" id="orbitWrap" aria-label="Interactive skill domain orbit">
+              <div class="orbit-glow" aria-hidden="true"></div>
+              <svg class="orbit-svg" viewBox="0 0 500 500" aria-hidden="true">
+                <circle class="orbit-ring" cx="250" cy="250" r="192" />
+                <circle class="orbit-ring inner" cx="250" cy="250" r="118" />
+                <circle class="orbit-pulse" cx="250" cy="250" r="192" />
+                <path class="orbit-beam" id="orbitBeam" d="M250,250 L250,58" />
+              </svg>
+              <div class="orbit-hub">
+                <div>
+                  <strong>MG</strong>
+                  <span id="orbitHubCount">7 Domains</span>
+                </div>
+              </div>
+              <div id="orbitNodes"></div>
+            </div>
+            <div class="orbit-controls">
+              <button class="orbit-btn" id="orbitToggle" type="button">Pause orbit</button>
+              <span>Hover or click a node to focus</span>
+            </div>
+          </div>
+
+          <aside class="spot-panel" aria-live="polite">
+            <div class="spot-content" id="spotContent"></div>
+            <div class="spot-footer" id="spotFooter"></div>
+          </aside>
+        </div>
+
+        <div class="marquee-band" id="skillsMarquee" aria-label="All technologies ticker">
+          <div class="mq-row" id="mqRow1"></div>
+          <div class="mq-row rev" id="mqRow2"></div>
+        </div>
+
+        <div class="skills-sub-head rv">
+          <div>
+            <span class="kicker">Verified Credentials</span>
+            <h3>Certifications</h3>
+            <p class="skills-sub-note">Click any row to inspect details, topics covered, and credential links where available.</p>
+          </div>
+        </div>
+        <div class="ledger rv" id="certLedger"></div>
+
+        <div class="stats-strip group" id="achievementsStrip" aria-label="Achievements and milestones"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>© <span class="mono" id="year"></span> MOHIT Gusain — built with plain HTML, CSS and JS.</span>
+    <span class="mono">0 frameworks · 0 build steps</span>
+  </footer>
+
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

@@ -37,14 +37,47 @@
       { key: 'image', label: 'Cover image URL (Google Drive or direct link)', type: 'text', ph: 'https://drive.google.com/file/d/…/view' },
       { key: 'description', label: 'Short description (shown on card)', type: 'area' },
       { key: 'longDescription', label: 'Full description (shown in modal)', type: 'area' },
-      { key: 'images', label: 'Extra images — one URL per line (shown in modal slideshow)', type: 'lines' },
+      { key: 'images', label: 'Extra images (shown in modal slideshow)', type: 'urls', ph: 'https://…' },
       { key: 'tech', label: 'Tech (comma separated)', type: 'csv' },
       { key: 'link', label: 'Live link', type: 'text', ph: 'https://…' },
       { key: 'repo', label: 'Repository link', type: 'text', ph: 'https://github.com/…' }
     ]
   };
 
-  var store = { profile: {}, education: [], experience: [], projects: [], contact: [] };
+  var SKILLS_SCHEMAS = {
+    domains: [
+      { key: 'active', label: 'Show on site', type: 'check' },
+      { key: 'short', label: 'Orbit node label (short)', type: 'text', ph: 'e.g. AI & GenAI' },
+      { key: 'title', label: 'Full domain title', type: 'text', ph: 'e.g. AI & GenAI Engineering' },
+      { key: 'description', label: 'Description', type: 'area' },
+      { key: 'skills', label: 'Skills (comma separated)', type: 'csv', ph: 'Python, FastAPI, Django' },
+      { key: 'usedIn', label: 'Applied in (optional)', type: 'text', ph: 'HashedIn · WanderSphere' }
+    ],
+    certifications: [
+      { key: 'active', label: 'Show on site', type: 'check' },
+      { key: 'code', label: 'Badge code', type: 'text', ph: 'e.g. CERT-01' },
+      { key: 'issuer', label: 'Issuer', type: 'text', ph: 'e.g. Google Cloud Partner' },
+      { key: 'title', label: 'Certification title', type: 'text' },
+      { key: 'description', label: 'Description', type: 'area' },
+      { key: 'topics', label: 'Topics (comma separated)', type: 'csv', ph: 'GraphQL, Schemas, Resolvers' },
+      { key: 'url', label: 'Credential URL (optional — Credly, Google, etc.)', type: 'text', ph: 'https://www.credly.com/...' }
+    ],
+    achievements: [
+      { key: 'active', label: 'Show on site', type: 'check' },
+      { key: 'value', label: 'Highlight value', type: 'text', ph: 'e.g. 500+, 1400+, 4' },
+      { key: 'label', label: 'Title', type: 'text', ph: 'e.g. DSA Problems Solved' },
+      { key: 'detail', label: 'Subtitle / platforms', type: 'text', ph: 'LeetCode · GFG · Code360' }
+    ]
+  };
+
+  var store = {
+    profile: {},
+    education: [],
+    experience: [],
+    projects: [],
+    skills: { domains: [], certifications: [], achievements: [] },
+    contact: []
+  };
 
   /* ---------- API ---------- */
   function api(path, opts) { return fetch(path, opts || {}).then(function (r) { return r.json(); }); }
@@ -59,12 +92,25 @@
     });
   }
   function loadAll() {
-    return Promise.all(['profile', 'education', 'experience', 'projects', 'contact'].map(function (n) {
+    return Promise.all(['profile', 'education', 'experience', 'projects', 'skills', 'contact'].map(function (n) {
       return api('/api/data/' + n).then(function (d) {
-        store[n] = (n === 'profile')
-          ? (d && typeof d === 'object' && !Array.isArray(d) ? d : {})
-          : (Array.isArray(d) ? d : []);
-      }, function () { store[n] = n === 'profile' ? {} : []; });
+        if (n === 'profile') {
+          store[n] = (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+        } else if (n === 'skills') {
+          var obj = (d && typeof d === 'object' && !Array.isArray(d)) ? d : {};
+          store.skills = {
+            domains: Array.isArray(obj.domains) ? obj.domains : [],
+            certifications: Array.isArray(obj.certifications) ? obj.certifications : [],
+            achievements: Array.isArray(obj.achievements) ? obj.achievements : []
+          };
+        } else {
+          store[n] = Array.isArray(d) ? d : [];
+        }
+      }, function () {
+        if (n === 'profile') store[n] = {};
+        else if (n === 'skills') store.skills = { domains: [], certifications: [], achievements: [] };
+        else store[n] = [];
+      });
     }));
   }
 
@@ -87,6 +133,28 @@
       var cb = el('input', { id: id, type: 'checkbox' });
       cb.checked = value !== false;
       box.appendChild(cb);
+    } else if (schema.type === 'urls') {
+      var listWrap = el('div', { id: id, class: 'repeat-list' });
+      var urls = Array.isArray(value) ? value : [];
+
+      function addUrlRow(u, shouldFocus) {
+        var row = el('div', { class: 'repeat-row' });
+        var inp = el('input', { type: 'text', value: u == null ? '' : String(u), placeholder: schema.ph || 'https://…' });
+        var rm = el('button', { class: 'icon-btn danger', type: 'button' }, 'Remove');
+        rm.addEventListener('click', function () { row.remove(); });
+        row.appendChild(inp);
+        row.appendChild(rm);
+        listWrap.appendChild(row);
+        if (shouldFocus) inp.focus();
+      }
+
+      urls.forEach(function (u) { addUrlRow(u, false); });
+
+      var addBtn = el('button', { class: 'icon-btn', type: 'button', style: 'justify-self:start;margin-top:0.2rem;' }, '+ Add image');
+      addBtn.addEventListener('click', function () { addUrlRow('', true); });
+
+      box.appendChild(listWrap);
+      box.appendChild(addBtn);
     } else if (schema.type === 'area') {
       box.appendChild(el('textarea', { id: id, placeholder: schema.ph || '' }, value || ''));
     } else {
@@ -99,6 +167,10 @@
   function readField(schema, id) {
     var node = document.getElementById(id);
     if (schema.type === 'check') return !!(node && node.checked);
+    if (schema.type === 'urls') {
+      if (!node) return [];
+      return $all('input[type="text"]', node).map(function (inp) { return inp.value.trim(); }).filter(Boolean);
+    }
     var raw = node ? node.value : '';
     if (schema.type === 'lines') {
       return raw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
@@ -183,7 +255,7 @@
       var blank = { id: name[0] + '-' + Date.now().toString(36) };
       schema.forEach(function (s) {
         blank[s.key] = s.type === 'check' ? true
-          : (s.type === 'lines' || s.type === 'csv' ? [] : '');
+          : (s.type === 'lines' || s.type === 'csv' || s.type === 'urls' ? [] : '');
       });
       store[name].push(blank);
       renderList(name);
@@ -288,6 +360,116 @@
     panel.appendChild(saveBtn);
   }
 
+  /* ---------- skills, certifications & achievements editor ---------- */
+  function renderSkillsAdmin() {
+    var panel = $('#panel-skills');
+    if (!panel) return;
+    panel.innerHTML = '';
+    panel.appendChild(el('p', { class: 'admin-hint' },
+      'Manage Chapter 04 — skill domains (orbit), certifications (ledger with optional URL), and achievement pills. Click Save when done.'));
+
+    var sections = [
+      { key: 'domains', title: 'Skill Domains (Orbit)', singular: 'domain', prefix: 'dom', labelFn: function (it) { return it.short || it.title || 'New domain'; } },
+      { key: 'certifications', title: 'Certifications (Ledger)', singular: 'certification', prefix: 'cert', labelFn: function (it) { return it.title || 'New certification'; } },
+      { key: 'achievements', title: 'Additional Achievements (Bottom Pills)', singular: 'achievement', prefix: 'ach', labelFn: function (it) { return (it.value ? it.value + ' — ' : '') + (it.label || 'New achievement'); } }
+    ];
+
+    function collectAll() {
+      sections.forEach(function (sec) {
+        var schList = SKILLS_SCHEMAS[sec.key];
+        $all('.entry-card[data-sk="' + sec.key + '"]', panel).forEach(function (card) {
+          var idx = parseInt(card.getAttribute('data-idx'), 10);
+          var item = store.skills[sec.key][idx];
+          if (!item) return;
+          schList.forEach(function (sch, si) {
+            item[sch.key] = readField(sch, 'f_sk_' + sec.key + '_' + idx + '_' + si);
+          });
+        });
+      });
+    }
+
+    sections.forEach(function (sec) {
+      panel.appendChild(el('h3', { class: 'admin-sub-title' }, sec.title));
+      var schList = SKILLS_SCHEMAS[sec.key];
+      var list = store.skills[sec.key] || [];
+
+      list.forEach(function (item, idx) {
+        var card = el('div', { class: 'entry-card', 'data-sk': sec.key, 'data-idx': String(idx) });
+        var top = el('div', { class: 'entry-top' });
+        top.appendChild(el('h3', {}, (idx + 1) + '. ' + sec.labelFn(item)));
+        var btns = el('div', { class: 'icon-btns' });
+        if (idx > 0) {
+          var up = el('button', { class: 'icon-btn', type: 'button' }, '↑ Move up');
+          up.addEventListener('click', function () {
+            collectAll();
+            list.splice(idx - 1, 0, list.splice(idx, 1)[0]);
+            renderSkillsAdmin();
+          });
+          btns.appendChild(up);
+        }
+        if (idx < list.length - 1) {
+          var down = el('button', { class: 'icon-btn', type: 'button' }, '↓ Move down');
+          down.addEventListener('click', function () {
+            collectAll();
+            var tmp = list[idx];
+            list[idx] = list[idx + 1];
+            list[idx + 1] = tmp;
+            renderSkillsAdmin();
+          });
+          btns.appendChild(down);
+        }
+        var del = el('button', { class: 'icon-btn danger', type: 'button' }, 'Delete');
+        del.addEventListener('click', function () {
+          if (window.confirm('Delete this ' + sec.singular + '?')) {
+            collectAll();
+            list.splice(idx, 1);
+            renderSkillsAdmin();
+          }
+        });
+        btns.appendChild(del);
+        top.appendChild(btns);
+        card.appendChild(top);
+
+        schList.forEach(function (sch, si) {
+          var v = item[sch.key];
+          if (sch.type === 'csv') v = (Array.isArray(v) ? v : []).join(', ');
+          card.appendChild(fieldInput(sch, v, 'f_sk_' + sec.key + '_' + idx + '_' + si));
+        });
+        panel.appendChild(card);
+      });
+
+      var addBtn = el('button', { class: 'btn btn-ghost', type: 'button' }, '+ Add ' + sec.singular);
+      addBtn.addEventListener('click', function () {
+        collectAll();
+        var blank = { id: sec.prefix + '-' + Date.now().toString(36) };
+        schList.forEach(function (s) {
+          blank[s.key] = s.type === 'check' ? true : (s.type === 'csv' ? [] : '');
+        });
+        store.skills[sec.key].push(blank);
+        renderSkillsAdmin();
+      });
+      panel.appendChild(addBtn);
+    });
+
+    var actions = el('div', { class: 'admin-actions-row' });
+    var saveBtn = el('button', { class: 'btn btn-primary', type: 'button' }, 'Save skills & certs');
+    saveBtn.addEventListener('click', function () {
+      collectAll();
+      var payload = {
+        domains: store.skills.domains,
+        certifications: store.skills.certifications,
+        achievements: store.skills.achievements
+      };
+      save('skills', payload).then(function () {
+        store.skills = payload;
+        flash('Saved — skills.json updated on disk.');
+        renderSkillsAdmin();
+      }).catch(function (e) { flash(e.message, true); });
+    });
+    actions.appendChild(saveBtn);
+    panel.appendChild(actions);
+  }
+
   /* ---------- inbox ---------- */
   function renderInbox() {
     var panel = $('#panel-contact');
@@ -345,6 +527,7 @@
           renderList('education');
           renderList('experience');
           renderList('projects');
+          renderSkillsAdmin();
           renderInbox();
           enterAdmin();
         });
@@ -359,6 +542,7 @@
     renderList('education');
     renderList('experience');
     renderList('projects');
+    renderSkillsAdmin();
     renderInbox();
   }
 

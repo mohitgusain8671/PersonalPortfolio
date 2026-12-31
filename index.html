@@ -36,6 +36,7 @@
       <li><a href="/#education" data-nav="education">Education</a></li>
       <li><a href="/#experience" data-nav="experience">Experience</a></li>
       <li><a href="/#projects" data-nav="projects">Projects</a></li>
+      <li><a href="/#skills" data-nav="skills">Skills</a></li>
       <li><a href="/#contact" data-nav="contact">Contact</a></li>
     </ul>
   </nav>
@@ -109,6 +110,70 @@
           <p class="hero-intro">A few things worth showing — the problems were different, the habit of shipping was the same.</p>
         </div>
         <div id="projectsGrid" class="projects-grid group"></div>
+      </div>
+    </section>
+
+    <!-- SKILLS, CERTIFICATIONS & ACHIEVEMENTS -->
+    <section class="section wash" id="skills">
+      <div class="wrap" id="skillsSectionRoot">
+        <div class="section-head">
+          <span class="kicker">Chapter 04</span>
+          <h2>Skills &amp; certifications</h2>
+          <p class="hero-intro">Explore the technologies around the core hub, inspect verified credentials below, and check competitive problem-solving milestones.</p>
+        </div>
+
+        <!-- Mobile domain pill selector (shown <= 760px) -->
+        <div class="domain-strip" id="domainStrip" aria-label="Select skill domain"></div>
+
+        <!-- Interactive Constellation Orbit + Spotlight Panel -->
+        <div class="orbit-stage rv" id="orbitStage">
+          <div>
+            <div class="orbit-wrap" id="orbitWrap" aria-label="Interactive skill domain orbit">
+              <div class="orbit-glow" aria-hidden="true"></div>
+              <svg class="orbit-svg" viewBox="0 0 500 500" aria-hidden="true">
+                <circle class="orbit-ring" cx="250" cy="250" r="192" />
+                <circle class="orbit-ring inner" cx="250" cy="250" r="118" />
+                <circle class="orbit-pulse" cx="250" cy="250" r="192" />
+                <path class="orbit-beam" id="orbitBeam" d="M250,250 L250,58" />
+              </svg>
+              <div class="orbit-hub">
+                <div>
+                  <strong>MG</strong>
+                  <span id="orbitHubCount">7 Domains</span>
+                </div>
+              </div>
+              <div id="orbitNodes"></div>
+            </div>
+            <div class="orbit-controls">
+              <button class="orbit-btn" id="orbitToggle" type="button">Pause orbit</button>
+              <span>Hover or click a node to focus</span>
+            </div>
+          </div>
+
+          <aside class="spot-panel" aria-live="polite">
+            <div class="spot-content" id="spotContent"></div>
+            <div class="spot-footer" id="spotFooter"></div>
+          </aside>
+        </div>
+
+        <!-- Dual-row marquee (hidden automatically on small screens) -->
+        <div class="marquee-band" id="skillsMarquee" aria-label="All technologies ticker">
+          <div class="mq-row" id="mqRow1"></div>
+          <div class="mq-row rev" id="mqRow2"></div>
+        </div>
+
+        <!-- Certifications Verified Ledger (Draft 3) -->
+        <div class="skills-sub-head rv">
+          <div>
+            <span class="kicker">Verified Credentials</span>
+            <h3>Certifications</h3>
+            <p class="skills-sub-note">Click any row to inspect details, topics covered, and credential links where available.</p>
+          </div>
+        </div>
+        <div class="ledger rv" id="certLedger"></div>
+
+        <!-- Additional Achievements Pills / Stats Strip (Draft 1) -->
+        <div class="stats-strip group" id="achievementsStrip" aria-label="Achievements and milestones"></div>
       </div>
     </section>
 

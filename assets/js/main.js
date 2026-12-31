@@ -320,6 +320,7 @@
 
   /* ---- modal ---- */
   var modalBackdrop = null;
+  var closeTimer = null;
 
   function buildModal() {
     if (modalBackdrop) return;
@@ -344,13 +345,18 @@
     if (!modalBackdrop) return;
     modalBackdrop.classList.remove('open');
     document.body.style.overflow = '';
-    setTimeout(function () {
-      if (modalBackdrop) modalBackdrop.hidden = true;
+    if (closeTimer) clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () {
+      if (modalBackdrop && !modalBackdrop.classList.contains('open')) {
+        modalBackdrop.hidden = true;
+      }
+      closeTimer = null;
     }, 360);
   }
 
   function openModal(project) {
     buildModal();
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     var hero = modalBackdrop.querySelector('.modal-hero');
     var content = modalBackdrop.querySelector('.modal-content');
 
@@ -555,6 +561,317 @@
     }
   }
 
+  function safeUrl(u) {
+    var s = String(u == null ? '' : u).trim();
+    if (!s) return '';
+    return /^(https?:\/\/|\/)/i.test(s) ? s : '';
+  }
+
+  /* ---------- Chapter 04: skills orbit, cert ledger & achievement pills ---------- */
+  function renderSkills(data) {
+    var root = $('#skillsSectionRoot') || $('#skills');
+    if (!root || !data) return;
+
+    var domains = visible(data.domains);
+    var certs = visible(data.certifications);
+    var achievements = visible(data.achievements);
+
+    /* ---- 1. Orbit + Spotlight ---- */
+    var orbitWrap = $('#orbitWrap');
+    var nodesHost = $('#orbitNodes');
+    var beam = $('#orbitBeam');
+    var hubCount = $('#orbitHubCount');
+    var spotContent = $('#spotContent');
+    var spotFooter = $('#spotFooter');
+    var domainStrip = $('#domainStrip');
+    var toggleBtn = $('#orbitToggle');
+    var orbitStage = $('#orbitStage');
+
+    if (domains.length && spotContent && spotFooter) {
+      if (hubCount) hubCount.textContent = domains.length + (domains.length === 1 ? ' Domain' : ' Domains');
+
+      if (nodesHost) {
+        nodesHost.innerHTML = domains.map(function (d, i) {
+          var num = String(i + 1).padStart(2, '0');
+          return '<button type="button" class="orbit-node' + (i === 0 ? ' active' : '') + '" data-idx="' + i + '">' +
+            '<span class="n-num">' + esc(num) + '</span>' +
+            '<span>' + esc(d.short || d.title || 'Domain') + '</span>' +
+          '</button>';
+        }).join('');
+      }
+      if (domainStrip) {
+        domainStrip.innerHTML = domains.map(function (d, i) {
+          return '<button type="button" class="' + (i === 0 ? 'active' : '') + '" data-idx="' + i + '">' +
+            esc(d.short || d.title || 'Domain') +
+          '</button>';
+        }).join('');
+      }
+
+      var nodeEls = nodesHost ? $all('.orbit-node', nodesHost) : [];
+      var stripBtns = domainStrip ? $all('button', domainStrip) : [];
+      var activeIdx = 0;
+      var angleOffset = -Math.PI / 2;
+      var paused = reduced;
+      var hovered = false;
+
+      function renderSpotlight(idx, instant) {
+        var d = domains[idx];
+        var num = String(idx + 1).padStart(2, '0');
+        var total = String(domains.length).padStart(2, '0');
+        var skills = Array.isArray(d.skills) ? d.skills : [];
+        function fill() {
+          spotContent.innerHTML =
+            '<span class="spot-count">' + esc(num) + ' / ' + esc(total) + ' · Active Domain</span>' +
+            '<h3>' + esc(d.title || d.short || '') + '</h3>' +
+            (d.description ? '<p class="spot-desc">' + esc(d.description) + '</p>' : '') +
+            '<ul class="spot-skills">' + skills.map(function (s, i) {
+              return '<li style="--i:' + i + '">' + esc(s) + '</li>';
+            }).join('') + '</ul>';
+          spotFooter.innerHTML =
+            '<span class="spot-used">' + (d.usedIn ? 'Applied in: <strong>' + esc(d.usedIn) + '</strong>' : '') + '</span>' +
+            '<span>' + skills.length + (skills.length === 1 ? ' skill' : ' skills') + '</span>';
+          spotContent.classList.remove('swap');
+        }
+        if (instant || reduced) {
+          fill();
+        } else {
+          spotContent.classList.add('swap');
+          window.setTimeout(fill, 140);
+        }
+      }
+
+      function layoutNodes() {
+        if (!orbitWrap || orbitWrap.offsetParent === null) return;
+        var rect = orbitWrap.getBoundingClientRect();
+        var size = rect.width || 490;
+        var radiusPx = size * (192 / 500);
+        domains.forEach(function (_, i) {
+          var a = angleOffset + (i * Math.PI * 2) / domains.length;
+          var nx = Math.cos(a) * radiusPx;
+          var ny = Math.sin(a) * radiusPx;
+          if (nodeEls[i]) {
+            nodeEls[i].style.setProperty('--nx', nx.toFixed(1) + 'px');
+            nodeEls[i].style.setProperty('--ny', ny.toFixed(1) + 'px');
+          }
+          if (i === activeIdx && beam) {
+            var sx = 250 + Math.cos(a) * 192;
+            var sy = 250 + Math.sin(a) * 192;
+            beam.setAttribute('d', 'M250,250 L' + sx.toFixed(1) + ',' + sy.toFixed(1));
+          }
+        });
+      }
+
+      function selectDomain(idx) {
+        if (idx === activeIdx || idx < 0 || idx >= domains.length) return;
+        activeIdx = idx;
+        nodeEls.forEach(function (n, i) { n.classList.toggle('active', i === idx); });
+        stripBtns.forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+        renderSpotlight(idx, false);
+        layoutNodes();
+      }
+
+      nodeEls.forEach(function (el) {
+        var idx = parseInt(el.getAttribute('data-idx'), 10);
+        el.addEventListener('click', function () { selectDomain(idx); });
+        el.addEventListener('mouseenter', function () { hovered = true; selectDomain(idx); });
+        el.addEventListener('mouseleave', function () { hovered = false; });
+      });
+      stripBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          selectDomain(parseInt(b.getAttribute('data-idx'), 10));
+        });
+      });
+
+      if (toggleBtn) {
+        toggleBtn.textContent = paused ? 'Play orbit' : 'Pause orbit';
+        toggleBtn.addEventListener('click', function () {
+          paused = !paused;
+          toggleBtn.textContent = paused ? 'Play orbit' : 'Pause orbit';
+        });
+      }
+
+      renderSpotlight(0, true);
+      layoutNodes();
+      window.addEventListener('resize', layoutNodes);
+
+      var last = performance.now();
+      function tick(now) {
+        var dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        if (!paused && !hovered && orbitWrap && orbitWrap.offsetParent !== null) {
+          angleOffset += dt * 0.085;
+          layoutNodes();
+        }
+        window.requestAnimationFrame(tick);
+      }
+      if (!reduced && domains.length > 1) window.requestAnimationFrame(tick);
+    } else if (orbitStage) {
+      orbitStage.innerHTML = '<p class="form-note">No skill domains added yet — add entries from the admin page.</p>';
+    }
+
+    /* ---- 2. Dual-Row Marquee (desktop only via CSS) ---- */
+    var mqBand = $('#skillsMarquee');
+    var mqRow1 = $('#mqRow1');
+    var mqRow2 = $('#mqRow2');
+    var allSkills = [];
+    domains.forEach(function (d) {
+      (Array.isArray(d.skills) ? d.skills : []).forEach(function (s) {
+        if (s && allSkills.indexOf(s) === -1) allSkills.push(s);
+      });
+    });
+    if (mqBand && mqRow1 && mqRow2 && allSkills.length) {
+      var half = Math.ceil(allSkills.length / 2);
+      var setA = allSkills.slice(0, half);
+      var setB = allSkills.slice(half);
+      if (!setB.length) setB = setA.slice().reverse();
+      function fillRow(el, items) {
+        var list = items.slice();
+        while (list.length < 12) list = list.concat(items);
+        var html = list.map(function (s) {
+          return '<span class="mq-item"><i></i>' + esc(s) + '</span>';
+        }).join('');
+        el.innerHTML = html + html;
+      }
+      fillRow(mqRow1, setA);
+      fillRow(mqRow2, setB);
+    } else if (mqBand) {
+      mqBand.hidden = true;
+    }
+
+    /* ---- 3. Certifications Verified Ledger (Draft 3) ---- */
+    var ledger = $('#certLedger');
+    if (ledger) {
+      if (!certs.length) {
+        ledger.innerHTML = '<div style="padding:1.4rem;"><p class="form-note">No certifications yet — add entries from the admin page.</p></div>';
+      } else {
+        ledger.innerHTML = certs.map(function (c, i) {
+          var code = c.code || ('CERT-' + String(i + 1).padStart(2, '0'));
+          var topics = (Array.isArray(c.topics) && c.topics.length)
+            ? '<ul class="tags">' + c.topics.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'
+            : '';
+          var url = safeUrl(c.url);
+          var linkBtn = url
+            ? '<div class="ledger-actions"><a class="btn btn-ghost cert-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">View credential ↗</a></div>'
+            : '';
+          var open = i === 0;
+          return '<div class="ledger-row' + (open ? ' open' : '') + '">' +
+            '<button type="button" class="ledger-trigger" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+              '<span class="l-code" data-scramble="' + esc(code) + '">' + esc(code) + '</span>' +
+              '<span class="l-title"><strong>' + esc(c.title || 'Certification') + '</strong><span>' + esc(c.issuer || '') + '</span></span>' +
+              '<span class="l-status"><i></i>Verified</span>' +
+              '<span class="l-chev" aria-hidden="true">+</span>' +
+            '</button>' +
+            '<div class="ledger-panel"><div class="ledger-inner"><div class="ledger-pad">' +
+              (c.description ? '<p>' + esc(c.description) + '</p>' : '') +
+              topics +
+              linkBtn +
+            '</div></div></div>' +
+          '</div>';
+        }).join('');
+
+        ledger.addEventListener('click', function (e) {
+          var btn = e.target.closest('.ledger-trigger');
+          if (!btn) return;
+          var row = btn.closest('.ledger-row');
+          var isOpen = row.classList.contains('open');
+          $all('.ledger-row', ledger).forEach(function (r) {
+            r.classList.remove('open');
+            var trig = r.querySelector('.ledger-trigger');
+            if (trig) trig.setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            row.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        /* terminal decode / scramble on code badges */
+        if (!reduced && 'IntersectionObserver' in window) {
+          var CHARS = '01ABCDEF/#-_';
+          var scObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var el = entry.target;
+              scObs.unobserve(el);
+              if (el._scrambled) return;
+              el._scrambled = true;
+              var target = el.getAttribute('data-scramble') || el.textContent;
+              var frame = 0;
+              var total = 14;
+              var timer = window.setInterval(function () {
+                frame++;
+                var out = '';
+                for (var j = 0; j < target.length; j++) {
+                  if (target[j] === ' ' || target[j] === '-' || target[j] === '/') out += target[j];
+                  else if (frame / total > j / target.length) out += target[j];
+                  else out += CHARS[Math.floor(Math.random() * CHARS.length)];
+                }
+                el.textContent = out;
+                if (frame >= total) { el.textContent = target; window.clearInterval(timer); }
+              }, 30);
+            });
+          }, { threshold: 0.2 });
+          $all('[data-scramble]', ledger).forEach(function (el) { scObs.observe(el); });
+        }
+      }
+    }
+
+    /* ---- 4. Achievement Pills / Stats Strip (Draft 1) ---- */
+    var statsStrip = $('#achievementsStrip');
+    if (statsStrip) {
+      if (!achievements.length) {
+        statsStrip.hidden = true;
+      } else {
+        statsStrip.hidden = false;
+        statsStrip.innerHTML = achievements.map(function (a) {
+          return '<div class="stat-tile">' +
+            '<span class="stat-num" data-val="' + esc(a.value || '') + '">' + esc(a.value || '') + '</span>' +
+            '<div class="stat-label">' +
+              '<strong>' + esc(a.label || '') + '</strong>' +
+              (a.detail ? '<span>' + esc(a.detail) + '</span>' : '') +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        function animateValue(el) {
+          var raw = el.getAttribute('data-val') || '';
+          var m = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
+          if (!m || reduced) { el.textContent = raw; return; }
+          var numStr = m[1];
+          var suffix = m[2] || '';
+          var target = parseFloat(numStr);
+          var decimals = (numStr.split('.')[1] || '').length;
+          var start = performance.now();
+          var dur = 1050;
+          function step(now) {
+            var p = Math.min(1, (now - start) / dur);
+            var e = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * e).toFixed(decimals) + suffix;
+            if (p < 1) window.requestAnimationFrame(step);
+            else el.textContent = raw;
+          }
+          window.requestAnimationFrame(step);
+        }
+
+        if (!reduced && 'IntersectionObserver' in window) {
+          var stObs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              $all('.stat-num', entry.target).forEach(function (num) {
+                if (!num._counted) { num._counted = true; animateValue(num); }
+              });
+              stObs.unobserve(entry.target);
+            });
+          }, { threshold: 0.25 });
+          stObs.observe(statsStrip);
+        }
+        armReveal(statsStrip);
+      }
+    }
+
+    armReveal(root);
+  }
+
   /* ---------- scroll-spy: navbar follows the section on screen ---------- */
   function armSpy() {
     var sections = $all('main section[id]');
@@ -577,7 +894,7 @@
     armReveal(document);
 
     if (page === 'home') {
-      /* one long scroll: hero → education → experience → projects → contact */
+      /* one long scroll: hero → education → experience → projects → skills → contact */
       getJSON('/data/profile.json').then(renderHome).catch(function () {});
       getJSON('/data/education.json')
         .then(function (d) { renderJourney(d, 'education', '#eduList'); })
@@ -588,6 +905,7 @@
       getJSON('/data/projects.json')
         .then(function (d) { renderProjects(d, '#projectsGrid'); })
         .catch(function () {});
+      getJSON('/data/skills.json').then(renderSkills).catch(function () {});
       getJSON('/data/profile.json').then(renderContact).catch(function () {});
       armSpy();
     } else if (page === 'education') {
@@ -596,6 +914,8 @@
       getJSON('/data/experience.json').then(function (d) { renderJourney(d, 'experience'); }).catch(function () {});
     } else if (page === 'projects') {
       getJSON('/data/projects.json').then(renderProjects).catch(function () {});
+    } else if (page === 'skills') {
+      getJSON('/data/skills.json').then(renderSkills).catch(function () {});
     } else if (page === 'contact') {
       getJSON('/data/profile.json').then(renderContact).catch(function () {});
     }
