@@ -4,6 +4,6 @@
   "version": "1.0.0",
   "description": "Mohit Gusain portfolio — plain HTML/CSS/JS with a tiny Node server for admin edits.",
   "scripts": {
-    "start": "node server.js"
+    "start": "node local-server.js"
   }
 }
